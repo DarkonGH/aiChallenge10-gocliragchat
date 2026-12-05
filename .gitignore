@@ -32,3 +32,16 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Build output
+/gocliragchat
+
+# Local chat sessions
+/sessions/
+*.jsonl
+
+# Local binaries
+/bin/
+
+# Local video artifacts
+/video/
