@@ -42,3 +42,6 @@ go.work.sum
 
 # Local binaries
 /bin/
+
+# Local video artifacts
+/video/

@@ -183,6 +183,7 @@ func handleCommand(c *chat.Chat, line string) bool {
 	case "/help":
 		fmt.Println("/new [id]  — новая сессия")
 		fmt.Println("/history   — история текущей сессии")
+		fmt.Println("/memory    — цель, ограничения, что уточнено")
 		fmt.Println("/sources   — источники последнего ответа")
 		fmt.Println("/exit      — выход")
 	case "/new":
@@ -203,6 +204,14 @@ func handleCommand(c *chat.Chat, line string) bool {
 			fmt.Printf("    Q: %s\n", rec.Question)
 			fmt.Printf("    A: %s\n", oneLine(rec.Answer, 240))
 		}
+		fmt.Println()
+	case "/memory":
+		if c.Memory == nil || c.Memory.Empty() {
+			fmt.Println("память задачи пуста")
+			fmt.Println()
+			return false
+		}
+		fmt.Println(c.Memory.Prompt())
 		fmt.Println()
 	case "/sources":
 		if len(c.History) == 0 || len(c.History[len(c.History)-1].Sources) == 0 {
